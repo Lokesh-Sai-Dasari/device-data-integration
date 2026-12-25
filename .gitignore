@@ -1,0 +1,7 @@
+data/
+out/
+out_smoke/
+.venv/
+__pycache__/
+.pytest_cache/
+spec*.json

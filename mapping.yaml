@@ -1,0 +1,11 @@
+# How a device record in the FDA's public registry (source) becomes a product in the inventory system (target).
+# `from` is a path in the source record. `rule` names a function in sync/mapping.py.
+- {to: device_id,     from: identifiers,                    rule: primary_id,  required: true,  note: "The device's own barcode number, never a box or case number"}
+- {to: name,          from: brand_name,                     rule: text,        required: true}
+- {to: model,         from: version_or_model_number,        rule: text,        required: true}
+- {to: maker,         from: company_name,                   rule: text,        required: true}
+- {to: description,   from: device_description,             rule: text,        required: false}
+- {to: prescription,  from: is_rx,                          rule: yes_no,      required: true,  note: "The source sends the words true and false"}
+- {to: single_use,    from: is_single_use,                  rule: yes_no,      required: true}
+- {to: active,        from: commercial_distribution_status, rule: is_sold,     required: true,  note: "In Commercial Distribution means yes"}
+- {to: source_version, from: public_version_number,         rule: number,      required: true}
